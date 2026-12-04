@@ -439,20 +439,53 @@
       <li><b>Fish Audio Live 3 (Nov).</b> Full duplex, reported to react in 186 ms.</li></ul></div>
   </div>
   <div class="callout" data-step="5" style="margin-top:12px; font-size:16px">Realism is improving faster than control. The more a model behaves like a person, the harder it is to check what it will say before it says it. Today's answer is a split: the voice model runs the conversation, and text systems make the decisions, call the tools and keep the record.</div>
-  <aside class="notes"><p>Many people have not met these yet. The point is that "voice AI" now means two different builds. A cascade (the rest of this section) turns speech into text, lets a text model decide, and turns the reply back into speech. A speech-to-speech model does it in one step. Kyutai's Moshi (2024) showed how: audio is turned into codec tokens, discrete units that can be generated as well as read, and the model handles its own speech and the caller's as parallel streams.</p><p>What to say about the frontier. OpenAI's GPT-Live launched in ChatGPT in July 2026 and in the API on 10 September at $0.05 a minute plus the backend model; its design, a voice front-end that delegates thinking and tools to a text model, is OpenAI conceding the control problem. Block's Dessa (announced by Jack Dorsey in late October) is the "how is that not a person?" demo: Block says it was trained from scratch on human conversation only, on a single NVIDIA GB200 NVL72 rack, and runs on a high-end MacBook. These are Block's claims; it is not available yet, and Blaze's review of the demo videos found it "linguistically impressive" but vague and poor at following directions. Fish Audio Live 3's 186 ms figure is from press coverage of the launch, not tested.</p><p>The production question: how do you stop a convincing voice from saying the wrong thing? With a cascade you can check the text before it is spoken. With speech-to-speech you rely on the system prompt, monitoring after the fact, and hand-offs to text models. Also consider voice cloning and impersonation risk, and prompt injection by audio. Slide 29 compares speed and cost in detail.</p><p>Several speakers. Moshi-style models have exactly two streams, the model and "the user", so everyone else on the line is folded into "the user". In practice that means a colleague's aside or a TV can trigger an interruption, be answered, or be obeyed, and nothing records who said what. Live diarisation is missing from OpenAI's live transcription too (pack E), so a speakerphone call gets no speaker labels either way. Research is starting on this: MultiTalk (NeurIPS 2026) trains a Moshi-style model on 2–9-person conversations and still falls well short of people, and the ICASSP 2026 HumDial challenge has a track on ignoring background speakers. Workarounds today: separate audio channels where the phone system provides them, and a cascade with diarisation when several people share one line.</p><p>Sources: research pack A, section 6; pack D, section 5 (Artificial Analysis first-audio times; Pipecat primer cost estimate); block.xyz/dessa and Blaze News, 4 Nov 2026; MarkTechPost, 10 Nov 2026 (Fish Audio); MultiTalk, arXiv 2609.36903; pack E, section 1 (live diarisation support).</p></aside>
+  <aside class="notes"><p>Many people have not met these yet. The point is that "voice AI" now means two different builds. A cascade (the rest of this section) turns speech into text, lets a text model decide, and turns the reply back into speech. A speech-to-speech model does it in one step. Kyutai's Moshi (2024) showed how: audio is turned into codec tokens, discrete units that can be generated as well as read, and the model handles its own speech and the caller's as parallel streams.</p><p>What to say about the frontier. OpenAI's GPT-Live launched in ChatGPT in July 2026 and in the API on 10 September at $0.05 a minute plus the backend model; its design, a voice front-end that delegates thinking and tools to a text model, is OpenAI conceding the control problem. Block's Dessa (announced by Jack Dorsey in late October) is the "how is that not a person?" demo: Block says it was trained from scratch on human conversation only, on a single NVIDIA GB200 NVL72 rack, and runs on a high-end MacBook. These are Block's claims; it is not available yet, and Blaze's review of the demo videos found it "linguistically impressive" but vague and poor at following directions. Fish Audio Live 3's 186 ms figure is from press coverage of the launch, not tested.</p><p>The production question: how do you stop a convincing voice from saying the wrong thing? With a cascade you can check the text before it is spoken. With speech-to-speech you rely on the system prompt, monitoring after the fact, and hand-offs to text models. Also consider voice cloning and impersonation risk, and prompt injection by audio. The next slide compares their speed with a cascade.</p><p>Several speakers. Moshi-style models have exactly two streams, the model and "the user", so everyone else on the line is folded into "the user". In practice that means a colleague's aside or a TV can trigger an interruption, be answered, or be obeyed, and nothing records who said what. Live diarisation is missing from OpenAI's live transcription too (pack E), so a speakerphone call gets no speaker labels either way. Research is starting on this: MultiTalk (NeurIPS 2026) trains a Moshi-style model on 2–9-person conversations and still falls well short of people, and the ICASSP 2026 HumDial challenge has a track on ignoring background speakers. Workarounds today: separate audio channels where the phone system provides them, and a cascade with diarisation when several people share one line.</p><p>Sources: research pack A, section 6; pack D, section 5 (Artificial Analysis first-audio times; Pipecat primer cost estimate); block.xyz/dessa and Blaze News, 4 Nov 2026; MarkTechPost, 10 Nov 2026 (Fish Audio); MultiTalk, arXiv 2609.36903; pack E, section 1 (live diarisation support).</p></aside>
+</section>
+
+<section class="slide" data-section="[02] Live transcription">
+  <span class="kicker">02 · Live transcription · Voice agents</span>
+  <h2>Why most voice agents still use a chain of models</h2>
+  <p class="lede" style="margin:-6px 0 0">Speech-to-speech models are not yet faster than a well-built chain, and they lack what regulated firms need.</p>
+  <div class="cols c55" style="margin-top:14px; gap:40px">
+    <div>
+      <span class="label">Speech-to-speech models: time to first audio (Artificial Analysis, Nov 2026)</span>
+      <table class="t" style="margin-top:8px">
+        <tr><th>Model</th><th>First audio</th><th>Reasoning test</th></tr>
+        <tr><td>GPT-Realtime-1.5</td><td>0.81 s</td><td>81%</td></tr>
+        <tr><td>Grok Voice 3.0</td><td>0.81 s</td><td>99%</td></tr>
+        <tr><td>GPT-Realtime-2, high reasoning</td><td>1.14 s</td><td>97%</td></tr>
+        <tr><td>Amazon Nova 2.0 Sonic</td><td>1.14 s</td><td>88%</td></tr>
+        <tr><td>Gemini 3.8 Live</td><td>1.18 s</td><td>92%</td></tr>
+        <tr><td>Gemini 3.1 Flash Live, high</td><td>2.99 s</td><td>97%</td></tr>
+      </table>
+      <p class="src" style="margin-top:6px">Reasoning test: Big Bench Audio. First audio excludes turn detection and the caller's network.</p>
+    </div>
+    <div>
+      <span class="label">What a cascade of separate models still does better</span>
+      <ul class="plain small">
+        <li><b>The transcript is the record.</b> Regulated firms must keep what was said. A cascade produces it; speech-to-speech models add it as an optional, weaker extra.</li>
+        <li><b>Control.</b> Text between stages can be checked, redacted and logged before the model sees it or speaks it.</li>
+        <li><b>Tools and reasoning.</b> Speech-to-speech models follow instructions and call tools less reliably than text models. OpenAI's GPT-Live hands reasoning to a separate text model.</li>
+        <li><b>Choice.</b> Pick the best transcription for Arabic, the cheapest model for the task, and the brand's voice, and change each separately.</li>
+        <li><b>Cost.</b> The Pipecat primer puts an agent on OpenAI's Realtime API at 3–5 times the cost of a cascade.</li>
+      </ul>
+      <div class="callout" style="margin-top:12px; font-size:16px">Speech-to-speech sounds more natural and handles tone and mixed languages better. Where a transcript is needed anyway, a common hybrid runs a separate transcription on the same audio.</div>
+    </div>
+  </div>
+  <aside class="notes"><p>A bridge from the speech-to-speech slide to the rest of this section. Speech-to-speech is the newer design, but a cascade (separate models for transcription, the decision and the voice) is still what most enterprise voice agents use, for the reasons on the right. The next slide shows that cascade stage by stage.</p><p>Pipecat's view in 2026: "both the OpenAI and Google speech-to-speech models are slower than a well-tuned cascaded voice agent". More reasoning means slower first audio: Gemini 3.1 Flash Live goes from 0.96 s at minimal reasoning to 2.99 s at high. Research pack D, section 5; pack A, section 6.</p></aside>
 </section>
 
 <section class="slide" id="pipes" data-section="[02] Live transcription">
   <span class="kicker">02 · Live transcription · Voice agents</span>
   <h2>Contact-centre voice pipelines, then and now</h2>
-  <p class="lede" style="font-size:19px; margin:-6px 0 0">A modern voice agent is still a chain of separate models, not one model. Every stage has changed, and the next slides look at each in turn.</p>
+  <p class="lede" style="font-size:19px; margin:-6px 0 0">The chain has six stages. Each has changed since menu-driven phone systems, and the slides in the bottom row look at each in turn.</p>
   <div class="vp-grid">
     <div class="vp-h"><span>1</span>Audio in</div><div class="vp-h"><span>2</span>Turn-taking</div><div class="vp-h"><span>3</span>Transcription</div><div class="vp-h"><span>4</span>Decide</div><div class="vp-h"><span>5</span>Reply</div><div class="vp-h"><span>6</span>After the call</div>
     <div class="vp-lab">Then: menu-driven phone system (IVR), 2000s–2010s</div>
     <div class="vp-row"><div class="vp-c old">One mixed channel from the phone line.</div><div class="vp-c old">A silence timer: wait 0.5–1 s of quiet, or for a key press.</div><div class="vp-c old">Recognises only expected phrases: “Say billing, or press 1.”</div><div class="vp-c old">An intent classifier and a fixed menu tree.</div><div class="vp-c old">Recorded prompts, played to the end.</div><div class="vp-c old">Recording kept; a quality team listens to a sample.</div></div>
     <div class="vp-lab now" data-step="1">Now: language-model voice agent, 2026</div>
     <div class="vp-row"><div class="vp-c new" data-step="1">Caller and agent on <b>separate channels</b>, so each voice is labelled for free. Diarisation is needed only for speakerphones and mixed recordings.</div><div class="vp-c new" data-step="1">A voice detector fires after about 200 ms of quiet; a <b>small turn model</b> judges from the words and tone whether the caller has finished.</div><div class="vp-c new" data-step="1"><b>Streaming transcription</b> of anything said: draft words at once, final text 250–400 ms after speech ends.</div><div class="vp-c new" data-step="1">A <b>language model with tools</b> (account look-up, booking). It can start on an early end-of-turn signal and discard the work if the caller carries on.</div><div class="vp-c new" data-step="1"><b>Speech synthesis</b> streamed sentence by sentence. It stops at once if the caller interrupts.</div><div class="vp-c new" data-step="1">Recording <b>re-transcribed in batch</b> for the record, then redacted, summarised and scored, on every call.</div></div>
-    <div class="vp-row"><div class="vp-r" data-step="1">Slides 30–34</div><div class="vp-r" data-step="1">Slides 25–26</div><div class="vp-r" data-step="1">Slides 12, 17, 28</div><div class="vp-r" data-step="1">Slides 23–24</div><div class="vp-r" data-step="1">Slide 23</div><div class="vp-r" data-step="1">Slides 13, 27</div></div>
+    <div class="vp-row"><div class="vp-r" data-step="1">Slides 30–34</div><div class="vp-r" data-step="1">Slides 26–27</div><div class="vp-r" data-step="1">Slides 12, 17, 28</div><div class="vp-r" data-step="1">Slides 24–25</div><div class="vp-r" data-step="1">Slide 24</div><div class="vp-r" data-step="1">Slides 13, 29</div></div>
   </div>
   <div class="vp-low">
     <div class="callout" data-step="2"><b>Some stages now share a model.</b> Deepgram Flux transcribes and spots the end of a turn; AssemblyAI and Mistral return words with speaker labels. A framework (Pipecat, LiveKit) or a platform (Vapi, Retell) runs the chain. Speech-to-speech (slide 18) replaces stages 2 to 5 with one model.</div>
@@ -478,7 +511,7 @@
 <section class="slide" id="providers" data-section="[02] Live transcription">
   <span class="kicker">02 · Live transcription · Voice agents</span>
   <h2>Building your own: who provides each part</h2>
-  <p class="lede" style="font-size:19px; margin:-6px 0 0">For teams building their own agent. Most providers sell one or two parts; only the clouds and OpenAI sell most. Numbers are the stages on slide 19.</p>
+  <p class="lede" style="font-size:19px; margin:-6px 0 0">For teams building their own agent. Most providers sell one or two parts; only the clouds and OpenAI sell most. Numbers are the stages on slide 20.</p>
   <table class="t pv">
     <thead><tr><th></th><th>Provider</th><th><span>1</span>Phone and audio</th><th><span>2</span>Turn detection</th><th><span>3</span>Transcription</th><th><span>1, 6</span>Speaker labels</th><th><span>4</span>Language model</th><th><span>5</span>Speech synthesis</th><th><span>2–5</span>Speech-to-speech</th><th><span>All</span>Runs the chain</th></tr></thead>
     <tbody>
@@ -524,7 +557,7 @@
     <div class="card" data-step="3"><span class="label" style="color:var(--teal)">Pipecat</span>
       <p>An open-source framework from <b>Daily</b>, another real-time video company. 1.7 million installs a month. Makes Smart Turn, and wrote the primer and benchmark used on later slides. Deepgram agreed to buy Daily in October 2026.</p></div>
   </div>
-  <aside class="notes"><p>Why this slide: Pipecat and LiveKit come up repeatedly in the next few slides, as sources of latency budgets, turn detectors and benchmarks. They are not models. They are the software that runs the pipeline from slide 19 in real time, with a plug-in for each provider in the table on the previous slide.</p><p>What the framework actually does. It receives audio from a browser, an app or a phone line (through a provider such as Twilio), in small frames. It passes each frame through voice detection and streaming transcription, asks the turn detector whether the caller has finished, sends the conversation to the language model, and streams the reply into speech synthesis phrase by phrase. When the caller interrupts, it stops playback, cancels the reply and trims the conversation history to what the caller actually heard. The latency tricks on slides 23 and 24, such as streaming and starting the reply early, live in this layer.</p><p>How they differ. LiveKit started as an open-source WebRTC media server and sells a hosted cloud; its Agents framework is the most installed (5.2 million PyPI installs in the 30 days to 3 December 2026, against 1.7 million for Pipecat). LiveKit says ChatGPT's Advanced Voice Mode runs on LiveKit Cloud; that is LiveKit's claim, and OpenAI moved ChatGPT to GPT-Live in July 2026. Pipecat is from Daily, also a WebRTC company; its authors publish the Voice AI and Voice Agents primer and the open transcription benchmark used in this deck, and its Smart Turn model is open. Deepgram announced on 29 October 2026 that it is buying Daily, so Pipecat will belong to a transcription vendor. Whether it stays neutral between providers is worth watching.</p><p>The managed platforms in column two of slide 20 (Vapi, Retell and others) do the same job as a hosted service, for a per-minute fee. Sources: research pack D, sections 2 and 7.4; PyPI download counts (pypistats.org); LiveKit website and OpenAI partnership post; Deepgram announcement via research pack B.</p></aside>
+  <aside class="notes"><p>Why this slide: Pipecat and LiveKit come up repeatedly in the next few slides, as sources of latency budgets, turn detectors and benchmarks. They are not models. They are the software that runs the pipeline from slide 20 in real time, with a plug-in for each provider in the table on the previous slide.</p><p>What the framework actually does. It receives audio from a browser, an app or a phone line (through a provider such as Twilio), in small frames. It passes each frame through voice detection and streaming transcription, asks the turn detector whether the caller has finished, sends the conversation to the language model, and streams the reply into speech synthesis phrase by phrase. When the caller interrupts, it stops playback, cancels the reply and trims the conversation history to what the caller actually heard. The latency tricks on slides 24 and 25, such as streaming and starting the reply early, live in this layer.</p><p>How they differ. LiveKit started as an open-source WebRTC media server and sells a hosted cloud; its Agents framework is the most installed (5.2 million PyPI installs in the 30 days to 3 December 2026, against 1.7 million for Pipecat). LiveKit says ChatGPT's Advanced Voice Mode runs on LiveKit Cloud; that is LiveKit's claim, and OpenAI moved ChatGPT to GPT-Live in July 2026. Pipecat is from Daily, also a WebRTC company; its authors publish the Voice AI and Voice Agents primer and the open transcription benchmark used in this deck, and its Smart Turn model is open. Deepgram announced on 29 October 2026 that it is buying Daily, so Pipecat will belong to a transcription vendor. Whether it stays neutral between providers is worth watching.</p><p>The managed platforms in column two of slide 21 (Vapi, Retell and others) do the same job as a hosted service, for a per-minute fee. Sources: research pack D, sections 2 and 7.4; PyPI download counts (pypistats.org); LiveKit website and OpenAI partnership post; Deepgram announcement via research pack B.</p></aside>
 </section>
 
 <section class="slide" id="budget" data-section="[02] Live transcription">
@@ -598,6 +631,27 @@
   </div>
 </section>
 
+<section class="slide" id="latmeasure" data-section="[02] Live transcription">
+  <span class="kicker">02 · Live transcription · Measurement</span>
+  <h2>Why published latency figures disagree</h2>
+  <p class="lede" style="font-size:19px; margin:-6px 0 0">"Latency" is the time between two events, and benchmarks pick different events and test in different ways. One turn of one model, measured five ways:</p>
+  <div class="lt">
+    <div class="lt-row lt-ev"><div class="lt-lab">Caller</div><div class="lt-track"><i class="lt-speech" style="left:0;width:33.33%">…my account number is four seven two</i></div></div>
+    <div class="lt-row" data-step="1"><div class="lt-lab">Time to first text</div><div class="lt-track"><i class="lt-br first" style="left:0.00%;width:8.33%"></i><em style="left:calc(8.33% + 8px)">first words while still speaking</em></div></div>
+    <div class="lt-row" data-step="2"><div class="lt-lab">Time to final, Artificial Analysis</div><div class="lt-track"><i class="lt-br " style="left:43.89%;width:3.17%"></i><em style="left:calc(47.06% + 8px)">60 ms</em></div></div>
+    <div class="lt-row" data-step="2"><div class="lt-lab">Time to final, Pipecat</div><div class="lt-track"><i class="lt-br " style="left:33.33%;width:13.72%"></i><em style="left:calc(47.06% + 8px)">247 ms</em></div></div>
+    <div class="lt-row" data-step="3"><div class="lt-lab">End-of-turn latency</div><div class="lt-track"><i class="lt-br " style="left:33.33%;width:14.44%"></i><em style="left:calc(47.78% + 8px)">≈ 260 ms</em></div></div>
+    <div class="lt-row" data-step="3"><div class="lt-lab">Voice to voice</div><div class="lt-track"><i class="lt-br v2v" style="left:33.33%;width:52.78%"></i><em style="left:calc(86.11% + 8px)">≈ 1 s: what the caller feels</em></div></div>
+    <div class="lt-row"><div></div><div class="lt-track lt-axis"><span style="left:5.56%">-0.5 s</span><span style="left:33.33%">0 s</span><span style="left:61.11%">+0.5 s</span><span style="left:88.89%">+1 s</span></div></div>
+    <i class="lt-g end" style="left:calc(250px + (100% - 250px) * 0.3333)"><b>caller stops</b></i>
+    <i class="lt-g vad" style="left:calc(250px + (100% - 250px) * 0.4389)"><b>detector notices</b></i>
+    <i class="lt-g fin" style="left:calc(250px + (100% - 250px) * 0.4706)"><b>final text</b></i>
+  </div>
+  <div class="lt-cards" data-step="4"><div class="card lt-q"><span class="label">1 · When does the clock start?</span><p>When the audio was sent, when the caller actually stopped, or when a silence detector noticed. The detector waits about 200 ms to be sure, so the same model (Deepgram Nova-3) scores 60 ms on one board and 247 ms on another.</p></div><div class="card lt-q"><span class="label">2 · What stops it?</span><p>The first draft words, the final text, the "turn over" signal, or the reply reaching the caller's ear. Draft words can appear before the caller finishes, so time to first text says little about the wait, and is easy to game.</p></div><div class="card lt-q"><span class="label">3 · Typical or worst case?</span><p>The median is a typical turn; the 95th percentile is the slowest one in twenty, which callers remember. One service on Pipecat's board: 392 ms median, 1,292 ms at the 95th percentile.</p></div><div class="card lt-q"><span class="label">4 · What did the test include?</span><p>Where it ran from, the network, the audio (short English phrases or long earnings calls), and whether it told the service when speech ended. Vendor figures often count model time only. Change the test and rankings change.</p></div></div>
+  <div class="callout" data-step="5" style="margin-top:10px; font-size:16px">Ask a vendor all four questions. Better still, record calls on the client's own phone line and time them end to end.</div>
+  <aside class="notes"><p>The point of this slide: a latency number means nothing until you know which two events it measures and how the test was run. Click through the five measures on the same turn.</p><p>The timeline uses Deepgram Nova-3 as the example. Pipecat starts its clock at the moment the caller actually stopped; Artificial Analysis starts it after a voice detector has decided the caller stopped, which takes about 200 ms. Both stop the clock at the final transcript, so the same model reads 247 ms on one board and 60 ms on the other. For services that accept a "finalise now" signal, Pipecat's figure is roughly Artificial Analysis's plus 150–210 ms. End-of-turn latency (Deepgram Flux reports about 260 ms median) stops at the "turn over" signal instead. Voice to voice runs until the reply reaches the caller's ear: about 1 s for a good cascade (slide 25).</p><p>The harness matters as much as the definition. Pipecat tests 1,000 short single-speaker English turns from one US location during weekday business hours; Artificial Analysis uses voice-agent talk, parliament speeches and earnings calls, and does not publish its location. Forcing the end of speech hides turn detection entirely. AssemblyAI warns that time to first token is gameable because some services emit text before speech. Rankings also flip on accuracy: Soniox is near the top on Pipecat (1.1% semantic word error rate) and last on Artificial Analysis (11.9%). For a UK client, a US-hosted service adds about 125 ms of round trip.</p><p>Timings on the diagram are illustrative, positioned from the published medians; the 60 ms and 247 ms figures are measured. Daily's own diagram of how Pipecat times a final transcript is in the research pack. Sources: research pack D, sections 2 and 4; Pipecat STT benchmark; Artificial Analysis methodology; Deepgram Flux.</p></aside>
+</section>
+
 <section class="slide" data-section="[02] Live transcription">
   <span class="kicker">02 · Live transcription · Trade-offs</span>
   <h2>Live transcription costs accuracy and money</h2>
@@ -633,59 +687,6 @@
   <aside class="notes"><p>The gap has narrowed: the best live models now reach 2.5–3% on Artificial Analysis's audio with well under half a second to a final transcript, against 2–2.5% for the best batch models. On meeting audio the gap is larger: NVIDIA's model goes from 11.7% to 18.3% error on AMI when the chunk shrinks from 1.12 s to 80 ms. Research pack D, sections 3.1 and 6.5; pack B for prices.</p></aside>
 </section>
 
-<section class="slide" id="latmeasure" data-section="[02] Live transcription">
-  <span class="kicker">02 · Live transcription · Measurement</span>
-  <h2>Why published latency figures disagree</h2>
-  <p class="lede" style="font-size:19px; margin:-6px 0 0">"Latency" is the time between two events, and benchmarks pick different events and test in different ways. One turn of one model, measured five ways:</p>
-  <div class="lt">
-    <div class="lt-row lt-ev"><div class="lt-lab">Caller</div><div class="lt-track"><i class="lt-speech" style="left:0;width:33.33%">…my account number is four seven two</i></div></div>
-    <div class="lt-row" data-step="1"><div class="lt-lab">Time to first text</div><div class="lt-track"><i class="lt-br first" style="left:0.00%;width:8.33%"></i><em style="left:calc(8.33% + 8px)">first words while still speaking</em></div></div>
-    <div class="lt-row" data-step="2"><div class="lt-lab">Time to final, Artificial Analysis</div><div class="lt-track"><i class="lt-br " style="left:43.89%;width:3.17%"></i><em style="left:calc(47.06% + 8px)">60 ms</em></div></div>
-    <div class="lt-row" data-step="2"><div class="lt-lab">Time to final, Pipecat</div><div class="lt-track"><i class="lt-br " style="left:33.33%;width:13.72%"></i><em style="left:calc(47.06% + 8px)">247 ms</em></div></div>
-    <div class="lt-row" data-step="3"><div class="lt-lab">End-of-turn latency</div><div class="lt-track"><i class="lt-br " style="left:33.33%;width:14.44%"></i><em style="left:calc(47.78% + 8px)">≈ 260 ms</em></div></div>
-    <div class="lt-row" data-step="3"><div class="lt-lab">Voice to voice</div><div class="lt-track"><i class="lt-br v2v" style="left:33.33%;width:52.78%"></i><em style="left:calc(86.11% + 8px)">≈ 1 s: what the caller feels</em></div></div>
-    <div class="lt-row"><div></div><div class="lt-track lt-axis"><span style="left:5.56%">-0.5 s</span><span style="left:33.33%">0 s</span><span style="left:61.11%">+0.5 s</span><span style="left:88.89%">+1 s</span></div></div>
-    <i class="lt-g end" style="left:calc(250px + (100% - 250px) * 0.3333)"><b>caller stops</b></i>
-    <i class="lt-g vad" style="left:calc(250px + (100% - 250px) * 0.4389)"><b>detector notices</b></i>
-    <i class="lt-g fin" style="left:calc(250px + (100% - 250px) * 0.4706)"><b>final text</b></i>
-  </div>
-  <div class="lt-cards" data-step="4"><div class="card lt-q"><span class="label">1 · When does the clock start?</span><p>When the audio was sent, when the caller actually stopped, or when a silence detector noticed. The detector waits about 200 ms to be sure, so the same model (Deepgram Nova-3) scores 60 ms on one board and 247 ms on another.</p></div><div class="card lt-q"><span class="label">2 · What stops it?</span><p>The first draft words, the final text, the "turn over" signal, or the reply reaching the caller's ear. Draft words can appear before the caller finishes, so time to first text says little about the wait, and is easy to game.</p></div><div class="card lt-q"><span class="label">3 · Typical or worst case?</span><p>The median is a typical turn; the 95th percentile is the slowest one in twenty, which callers remember. One service on Pipecat's board: 392 ms median, 1,292 ms at the 95th percentile.</p></div><div class="card lt-q"><span class="label">4 · What did the test include?</span><p>Where it ran from, the network, the audio (short English phrases or long earnings calls), and whether it told the service when speech ended. Vendor figures often count model time only. Change the test and rankings change.</p></div></div>
-  <div class="callout" data-step="5" style="margin-top:10px; font-size:16px">Ask a vendor all four questions. Better still, record calls on the client's own phone line and time them end to end.</div>
-  <aside class="notes"><p>The point of this slide: a latency number means nothing until you know which two events it measures and how the test was run. Click through the five measures on the same turn.</p><p>The timeline uses Deepgram Nova-3 as the example. Pipecat starts its clock at the moment the caller actually stopped; Artificial Analysis starts it after a voice detector has decided the caller stopped, which takes about 200 ms. Both stop the clock at the final transcript, so the same model reads 247 ms on one board and 60 ms on the other. For services that accept a "finalise now" signal, Pipecat's figure is roughly Artificial Analysis's plus 150–210 ms. End-of-turn latency (Deepgram Flux reports about 260 ms median) stops at the "turn over" signal instead. Voice to voice runs until the reply reaches the caller's ear: about 1 s for a good cascade (slide 24).</p><p>The harness matters as much as the definition. Pipecat tests 1,000 short single-speaker English turns from one US location during weekday business hours; Artificial Analysis uses voice-agent talk, parliament speeches and earnings calls, and does not publish its location. Forcing the end of speech hides turn detection entirely. AssemblyAI warns that time to first token is gameable because some services emit text before speech. Rankings also flip on accuracy: Soniox is near the top on Pipecat (1.1% semantic word error rate) and last on Artificial Analysis (11.9%). For a UK client, a US-hosted service adds about 125 ms of round trip.</p><p>Timings on the diagram are illustrative, positioned from the published medians; the 60 ms and 247 ms figures are measured. Daily's own diagram of how Pipecat times a final transcript is in the research pack. Sources: research pack D, sections 2 and 4; Pipecat STT benchmark; Artificial Analysis methodology; Deepgram Flux.</p></aside>
-</section>
-
-<section class="slide" data-section="[02] Live transcription">
-  <span class="kicker">02 · Live transcription · Voice agents</span>
-  <h2>Cascaded pipelines and speech-to-speech models</h2>
-  <div class="cols c55" style="margin-top:14px; gap:40px">
-    <div>
-      <span class="label">Speech-to-speech models: time to first audio (Artificial Analysis, Nov 2026)</span>
-      <table class="t" style="margin-top:8px">
-        <tr><th>Model</th><th>First audio</th><th>Reasoning test</th></tr>
-        <tr><td>GPT-Realtime-1.5</td><td>0.81 s</td><td>81%</td></tr>
-        <tr><td>Grok Voice 3.0</td><td>0.81 s</td><td>99%</td></tr>
-        <tr><td>GPT-Realtime-2, high reasoning</td><td>1.14 s</td><td>97%</td></tr>
-        <tr><td>Amazon Nova 2.0 Sonic</td><td>1.14 s</td><td>88%</td></tr>
-        <tr><td>Gemini 3.8 Live</td><td>1.18 s</td><td>92%</td></tr>
-        <tr><td>Gemini 3.1 Flash Live, high</td><td>2.99 s</td><td>97%</td></tr>
-      </table>
-      <p class="src" style="margin-top:6px">Reasoning test: Big Bench Audio. First audio excludes turn detection and the caller's network.</p>
-    </div>
-    <div>
-      <span class="label">Why most enterprise voice agents still use a cascade</span>
-      <ul class="plain small">
-        <li><b>The transcript is the record.</b> Regulated firms must keep what was said. A cascade produces it; speech-to-speech models add it as an optional, weaker extra.</li>
-        <li><b>Control.</b> Text between stages can be checked, redacted and logged before the model sees it or speaks it.</li>
-        <li><b>Tools and reasoning.</b> Speech-to-speech models follow instructions and call tools less reliably than text models. OpenAI's GPT-Live hands reasoning to a separate text model.</li>
-        <li><b>Choice.</b> Pick the best transcription for Arabic, the cheapest model for the task, and the brand's voice, and change each separately.</li>
-        <li><b>Cost.</b> The Pipecat primer puts an agent on OpenAI's Realtime API at 3–5 times the cost of a cascade.</li>
-      </ul>
-      <div class="callout" style="margin-top:12px; font-size:16px">Speech-to-speech sounds more natural and handles tone and mixed languages better. Where a transcript is needed anyway, a common hybrid runs a separate transcription on the same audio.</div>
-    </div>
-  </div>
-  <aside class="notes"><p>Pipecat's view in 2026: "both the OpenAI and Google speech-to-speech models are slower than a well-tuned cascaded voice agent". More reasoning means slower first audio: Gemini 3.1 Flash Live goes from 0.96 s at minimal reasoning to 2.99 s at high. Research pack D, section 5; pack A, section 6.</p></aside>
-</section>
-
 <section class="slide" data-section="[02] Live transcription">
   <span class="kicker">02 · Live transcription · Deployment</span>
   <h2>Deployment choices that affect speed</h2>
@@ -694,13 +695,13 @@
     <ul class="plain small">
       <li><b>Region.</b> Put transcription, the language model and speech synthesis in one region near the caller. From the UK, a US West service adds about 125 ms of round trip.</li>
       <li><b>Telephony.</b> Calls arrive as 8 kHz audio with a few hundred milliseconds of carrier buffering. Most models expect 16 kHz, so test on real call audio.</li>
-      <li><b>Separate channels.</b> Telephony platforms provide the caller and the agent as separate tracks. Transcribe each on its own and speaker labels come for free.</li>
+      <li><b>Warm connections.</b> Keep the connection to each service open between turns, and use WebRTC from apps and browsers.</li>
       <li><b>Self-hosting.</b> NVIDIA's open streaming model serves 240 live calls per H100 at 160 ms chunks and 900 at 560 ms. Deepgram, Speechmatics, AssemblyAI and others sell containers for the client's own cloud.</li>
       <li><b>Concurrency limits.</b> Deepgram's standard plan allows 150 live connections; AssemblyAI 100 new streams a minute. Negotiate concurrency as well as price.</li>
       <li><b>Measure the slowest 5%,</b> not the median, and occasionally time a recorded call end to end.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Two more: use WebRTC from apps and browsers and keep connections to each service open and warm; and on-device models (Apple's SpeechAnalyzer in iOS 26, Moonshine) remove the network entirely, at the cost of smaller models. The running cost of the agent's own servers is under 1% of the per-minute cost, according to the Pipecat primer. Research pack D, section 6.</p></aside>
+  <aside class="notes"><p>One more: on-device models (Apple's SpeechAnalyzer in iOS 26, Moonshine) remove the network entirely, at the cost of smaller models. The running cost of the agent's own servers is under 1% of the per-minute cost, according to the Pipecat primer. Research pack D, section 6.</p></aside>
 </section>
 
 <!-- ================= 03 SPEAKERS AND LANGUAGES ================= -->
