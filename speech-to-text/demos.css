@@ -160,7 +160,7 @@ table.bench td, table.picks td { font-size: 14.5px; }
 .takeaways { display: grid; gap: 0; margin-top: 30px; }
 .takeaways > div { display: grid; grid-template-columns: 60px 1fr; padding: 18px 0; border-top: 1px solid var(--line); font-size: 21px; line-height: 1.45; color: var(--ink-2); }
 .takeaways .n { font-family: var(--f-head); font-size: 34px; color: var(--blue); line-height: 1; }
-.takeaways b { color: var(--ink); font-weight: 600; }
+.takeaways b { color: var(--ink); }
 .recipe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2); margin-top: 30px; }
 .recipe > div { border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); padding: 18px 22px 22px; background: rgba(255,255,255,.75); }
 .recipe h3 { margin: 8px 0 6px; }
@@ -369,7 +369,7 @@ table.wk td:last-child { width: 300px; }
 .bg-low { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; margin-top: 18px; }
 .bg-list > div { display: grid; grid-template-columns: 14px 1fr 70px; gap: 10px; align-items: start; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--ink-3); }
 .bg-list i { width: 12px; height: 12px; margin-top: 4px; }
-.bg-list b { display: block; color: var(--ink); font-weight: 600; }
+.bg-list b { display: block; color: var(--ink); }
 .bg-list em { font-style: normal; font-family: var(--f-mono); text-align: right; color: var(--ink); }
 .bg-tot { font-family: var(--f-head); font-size: 64px; letter-spacing: -0.04em; line-height: 1; color: var(--ink); margin: 4px 0 10px; }
 /* --- cost calculator --- */
@@ -543,7 +543,7 @@ table.dc-time tr.on td { background: var(--blue-soft); color: var(--ink); }
 .vp-c { position: relative; font-size: 15.5px; line-height: 1.38; padding: 10px 12px; }
 .vp-c.old { background: var(--paper-2); color: var(--ink-3); border: 1px solid var(--line); }
 .vp-c.new { background: #fff; color: var(--ink-2); border: 1.5px solid var(--blue); }
-.vp-c.new b { color: var(--ink); font-weight: 600; }
+.vp-c.new b { color: var(--ink); }
 .vp-c:not(:nth-child(6n))::after { content: "→"; position: absolute; right: -13px; top: 50%; transform: translateY(-50%); font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
 .vp-r { font-family: var(--f-mono); font-size: 12px; color: var(--teal); }
 .vp-low { margin-top: 16px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
@@ -600,6 +600,10 @@ table.pv td:first-child { font-weight: 400; }
 table.pv td.pv-g { font-family: var(--f-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-right: 1px solid var(--line); }
 table.pv td.pv-n { font-weight: 600; color: var(--ink); }
 table.pv tr.pv-first td { border-top: 1.5px solid var(--line-2); }
-table.pv td:not(.pv-g):not(.pv-n):not(.pv-e) { background: color-mix(in srgb, var(--blue) 6%, white); }
+table.pv td:not(.pv-g):not(.pv-n):not(.pv-e) { background: var(--paper-2); }
+table.pv td.warm, .pv-k.warm { background: color-mix(in srgb, var(--blue) 16%, white) !important; color: var(--ink); }
+table.pv td.hot, .pv-k.hot { background: color-mix(in srgb, var(--blue) 34%, white) !important; color: var(--ink); }
+.pv-k { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin: 0 5px 0 0; border: 1px solid var(--line-2); }
+.pv-k.warm { margin-left: 12px; }
 table.pv small { font-family: var(--f-mono); font-size: 9.5px; color: var(--teal); text-transform: uppercase; }
 .pv-foot { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
