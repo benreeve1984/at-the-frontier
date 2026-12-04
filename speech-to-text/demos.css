@@ -608,3 +608,14 @@ table.pv td.hot small { color: #fff; }
 
 table.pv small { font-family: var(--f-mono); font-size: 9.5px; color: var(--teal); text-transform: uppercase; }
 .pv-foot { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+
+/* --- buy or build --- */
+.bb-axis { display: flex; justify-content: space-between; margin-top: 18px; font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); border-bottom: 1.5px solid var(--line-2); padding-bottom: 6px; position: relative; }
+.bb-axis span:first-child::before { content: "← "; } .bb-axis span:last-child::after { content: " →"; }
+.bb-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+.bb-card { padding: 16px 18px; }
+.bb-card > .label { color: var(--blue); font-size: 13px; }
+.bb-card p { font-size: 18px; line-height: 1.4; color: var(--ink); margin: 8px 0 10px; }
+.bb-card dl { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 0 0 14px; font-size: 16px; line-height: 1.4; }
+.bb-card dt { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-3); margin-top: 6px; }
+.bb-card dd { margin: 0; color: var(--ink-2); }
