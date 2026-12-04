@@ -600,9 +600,10 @@ table.pv td:first-child { font-weight: 400; }
 table.pv td.pv-g { font-family: var(--f-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-right: 1px solid var(--line); }
 table.pv td.pv-n { font-weight: 600; color: var(--ink); }
 table.pv tr.pv-first td { border-top: 1.5px solid var(--line-2); }
-table.pv td:not(.pv-g):not(.pv-n):not(.pv-e) { background: var(--paper-2); }
-table.pv td.warm, .pv-k.warm { background: color-mix(in srgb, var(--blue) 16%, white) !important; color: var(--ink); }
-table.pv td.hot, .pv-k.hot { background: color-mix(in srgb, var(--blue) 34%, white) !important; color: var(--ink); }
+table.pv td:not(.pv-g):not(.pv-n) { color: var(--ink-3); }
+table.pv td.warm, .pv-k.warm { background: color-mix(in srgb, var(--blue) 20%, white) !important; color: var(--ink) !important; }
+table.pv td.hot, .pv-k.hot { background: var(--blue) !important; color: #fff !important; font-weight: 600; }
+table.pv td.hot small { color: #fff; }
 .pv-k { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin: 0 5px 0 0; border: 1px solid var(--line-2); }
 .pv-k.warm { margin-left: 12px; }
 table.pv small { font-family: var(--f-mono); font-size: 9.5px; color: var(--teal); text-transform: uppercase; }
