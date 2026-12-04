@@ -605,6 +605,6 @@ table.pv td.warm, .pv-k.warm { background: color-mix(in srgb, var(--blue) 20%, w
 table.pv td.hot, .pv-k.hot { background: var(--blue) !important; color: #fff !important; font-weight: 600; }
 table.pv td.hot small { color: #fff; }
 .pv-k { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin: 0 5px 0 0; border: 1px solid var(--line-2); }
-.pv-k.warm { margin-left: 12px; }
+
 table.pv small { font-family: var(--f-mono); font-size: 9.5px; color: var(--teal); text-transform: uppercase; }
 .pv-foot { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
