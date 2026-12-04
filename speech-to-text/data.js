@@ -1504,7 +1504,7 @@ window.SX = {
    "live": 0.05,
    "dia": [
     true,
-    false,
+    true,
     0,
     0
    ],

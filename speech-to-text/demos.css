@@ -196,7 +196,12 @@ table.bench td, table.picks td { font-size: 14.5px; }
 .g-out .pick { font-size: 23px; }
 .g-out .why { font-size: 14.5px; }
 .g-out { padding: 18px 22px; }
-.g-out { max-height: 640px; overflow-y: auto; overscroll-behavior: contain; }
+.g-out h4 { margin: 11px 0 4px; }
+.g-out li { margin: 2px 0; line-height: 1.38; }
+.g-out ul, .g-out .why { font-size: 14px; }
+.g-out .pick { font-size: 21px; }
+.g-out { padding: 16px 20px; }
+.g-out { max-height: 662px; overflow-y: auto; overscroll-behavior: contain; }
 .pl-grid { height: auto; }
 .pl { padding: 3px 7px; font-size: 12.5px; line-height: 1.2; }
 .pl .pr { font-size: 10.5px; }

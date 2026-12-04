@@ -152,7 +152,7 @@ CALC = [
     ("ElevenLabs Scribe v2", 0.22, 0.39, [True, False, 0, 0], ""),
     ("Speechmatics Melia 1", 0.12, 0.20, [True, True, 0, 0], ""),
     ("Soniox v5", 0.10, 0.12, [True, True, 0, 0], ""),
-    ("Self-hosted open models, 3× headroom", 0.003, 0.05, [True, False, 0, 0], "any"),
+    ("Self-hosted open models, 3× headroom", 0.003, 0.05, [True, True, 0, 0], "any"),
 ]
 calc = [{"name": n, "batch": b, "live": s, "dia": d, "cloud": c} for n, b, s, d, c in CALC]
 

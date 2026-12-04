@@ -479,7 +479,7 @@ safe('latency budget', function () {
 });
 
 const fmt$ = v => v == null ? '–' : v < 10 ? '$' + v.toFixed(2) : '$' + Math.round(v).toLocaleString();
-const fmtBig = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'm' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'k' : '$' + Math.round(v);
+const fmtBig = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'm' : v >= 1e3 ? '$' + (v / 1e3).toFixed(v >= 1e4 ? 0 : 1) + 'k' : '$' + Math.round(v);
 
 /* ---------- where each option can run (shared by the player map and the charts) ---------- */
 const HOST_FILTERS = [
@@ -691,27 +691,27 @@ safe('decision guide', function () {
     r.why = {
       batch: 'On the independent board, recorded English reaches about 2% error for about 10 cents an hour, and higher prices buy no extra accuracy.',
       assist: 'The best live models are within about half a point of batch accuracy. For captions and agent assist, stable partial results and correct speakers matter more than milliseconds.',
-      agent: 'The best models give a final transcript in 100–300 ms. Deciding when the caller has finished is the bigger delay: use model-based turn detection, not a silence timeout.',
+      agent: 'The best models give a final transcript about 220–310 ms after the caller stops. Deciding when the caller has finished is the bigger delay: use model-based turn detection, not a silence timeout.',
     }[mode];
-    if (mode !== 'batch') r.test.push('Re-transcribing the recording in batch afterwards for the record: cheaper and more accurate');
+    if (mode !== 'batch') r.test.push('Re-transcribing the recording in batch afterwards, for the record');
     // audio and speakers
-    if (a.audio === 'phone2') r.watch.push('Transcribe each channel separately: speaker labels come for free, and no voiceprints are created. Most providers bill each channel.');
-    if (a.audio === 'phone1' && a.speakers === 'yes') r.watch.push('One-channel calls need diarisation (about 7% error on two-person calls). Ask whether the platform can record two channels instead.');
-    if (a.audio === 'meeting' && a.speakers === 'yes') r.watch.push('From one room microphone, expect 40–55% diarisation error in busy meetings. Capture a stream per participant through a meeting bot where possible.');
-    if (a.audio.startsWith('phone')) r.watch.push('Phone audio is 8 kHz: test on the client\'s real call recordings, not on clean samples.');
+    if (a.audio === 'phone2' && mode !== 'agent') r.watch.push('Transcribe each channel separately: speaker labels for free and no voiceprints. Most providers bill each channel.');
+    if (a.audio === 'phone1' && a.speakers === 'yes' && mode !== 'agent') r.watch.push('One-channel calls need diarisation (about 7% error on two-person calls). Ask whether the platform can record two channels instead.');
+    if (a.audio === 'meeting' && a.speakers === 'yes' && mode !== 'agent') r.watch.push('From one room microphone, expect 40–55% diarisation error in busy meetings. Capture a stream per participant through a meeting bot where possible.');
+    if (a.audio.startsWith('phone')) r.watch.push('Phone audio is 8 kHz: test on real call recordings, not clean samples.');
     if (needDia && mode !== 'batch' && ['gcp'].includes(W)) r.watch.push('Google\'s live services return no speaker labels. Use two-channel audio, or label speakers in a batch pass afterwards.');
     if (needDia && W === 'azure' && mode === 'batch') r.watch.push('OpenAI\'s models in Azure return no speaker labels; MAI-Transcribe-2 labels mono audio only.');
     // languages
-    if (a.lang === 'eu' && mode === 'agent' && W === 'any') r.watch.push('Deepgram Flux covers English and 10 other languages; AssemblyAI\'s live model 32. Check each language in live mode.');
-    if (a.lang === 'major') r.watch.push('Quality varies most here: Arabic is about 9% error at best, Swahili 9–20%, Hindi 4–6%. Test each language, and consider a regional specialist (Sarvam for India, Cohere Transcribe Arabic).');
-    if (a.lang === 'mixed') r.watch.push('Mixed-language speech is widely claimed and rarely measured. Give the expected languages, and include mixed-language calls in the test. Speechmatics Melia, Soniox and Deepgram Nova-3 multilingual handle switching without a language choice.');
-    if (a.lang === 'tail') { r.test.push('Meta Omnilingual ASR (open, 1,600+ languages) where commercial services do not cover the language'); r.watch.push('Only 36% of low-resource languages reach a character error rate under 10% even in Omnilingual. Check the live language list separately.'); }
+    if (a.lang !== 'en' && mode === 'agent' && W === 'any') r.watch.push('Check each language in live mode: Deepgram Flux covers English and 10 others, AssemblyAI\'s live model 32.');
+    if (a.lang === 'major') r.watch.push('Quality varies most here: Arabic about 9% error at best, Swahili 9–20%, Hindi 4–6%. Test each language' + (W === 'any' ? ', and consider a regional specialist (Sarvam for India, Cohere Transcribe Arabic).' : '.'));
+    if (a.lang === 'mixed') r.watch.push('Mixed-language speech is widely claimed and rarely measured: give the expected languages and include it in the test.' + (W === 'any' ? ' Speechmatics Melia, Soniox and Deepgram Nova-3 multilingual switch without a language setting.' : ''));
+    if (a.lang === 'tail') { if (mode === 'batch') { r.test.push('Meta Omnilingual ASR (open, 1,600+ languages) where commercial services do not cover the language'); r.watch.push('Even Omnilingual reaches under 10% character error in only 36% of low-resource languages.'); } else r.watch.push('Check the live language list separately: it often differs from the batch list.'); }
     if ((a.lang === 'major' || a.lang === 'tail') && W === 'any' && mode === 'batch') r.watch.push('OpenAI GPT-Transcribe trails the leaders outside Western Europe (Swahili 19.8% against 9.2%).');
     // vocabulary
-    if (a.vocab === 'medical') { r.test.push('Gemini 3 Pro, which had the lowest medical-term error on PriMock57 (1.4%)'); r.watch.push('Keep the audio, check for text invented in pauses, and sign a HIPAA or equivalent agreement. Specialist "medical" models did not beat general frontier models on PriMock57.'); }
-    if (a.vocab === 'jargon') r.watch.push('Use custom vocabulary or a prompt with names and products, and test for false positives: too strong a bias makes the model hear terms that were not said.');
-    if (mode === 'agent') r.watch.push('Measure interruptions, dead air and the slowest 5% of replies on real calls. A phone line adds a few hundred milliseconds you cannot tune away.');
-    if (W === 'any') r.watch.push('Audio goes to the provider. Check region, retention and whether audio is used for training; some self-serve plans train on it by default.');
+    if (a.vocab === 'medical') { if (mode === 'batch' && (W === 'any' || W === 'gcp')) r.test.push('Gemini 3 Pro, which had the lowest medical-term error on PriMock57 (1.4%)'); r.watch.push('Keep the audio, check for text invented in pauses, and sign a HIPAA or equivalent agreement. Medical-specialist models did not beat general ones on PriMock57.'); }
+    if (a.vocab === 'jargon') r.watch.push('Add names and products as custom vocabulary, and test for false positives: too strong a bias makes the model hear terms not said.');
+    if (mode === 'agent') r.watch.push('Measure interruptions, dead air and the slowest 5% of replies on real calls.' + (a.speakers === 'yes' ? ' Speaker labels matter less here: the agent\'s own speech is known.' : ''));
+    if (W === 'any') r.watch.push('Audio goes to the provider: check region, retention and whether it is used for training.');
     return r;
   }
   function run() {
