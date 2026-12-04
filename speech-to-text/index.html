@@ -538,10 +538,11 @@
       <tr><td>Deepgram Flux (in the model)</td><td>About 260 ms median; 1.5 s at the 95th percentile</td></tr>
       <tr><td>Pipecat Smart Turn v3 (open, CPU)</td><td>About 250 ms from a pause; 13 ms to run</td></tr>
       <tr><td>AssemblyAI Universal-3.5 Pro Realtime</td><td>568 ms median to a complete turn</td></tr>
-      <tr><td>LiveKit turn detector, OpenAI semantic VAD</td><td>Not comparable or not published</td></tr>
+      <tr><td>LiveKit turn detector (most installed)</td><td>About 560–600 ms median on Deepgram's test; LiveKit publishes only model run time</td></tr>
+      <tr><td>OpenAI semantic VAD</td><td>Not published</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Click through the three methods on the same caller, who pauses mid-number. Too short a timeout and the agent interrupts: Pipecat's authors call interruptions the most common complaint about home-built voice agents. Too long and every reply starts with dead air: LiveKit says an 800 ms timeout "adds nearly a full second to every single response". Model-based detectors read the words and the intonation, and hold turns that end in a number or an email address.</p><p>A further trick: start the language model on an early, lower-confidence end-of-turn signal and discard the reply if the caller keeps talking. Deepgram says this saves 150–250 ms at the cost of 50–70% more model calls. Sources in research pack D, sections 2.3–2.4 and 3.3.</p></aside>
+  <aside class="notes"><p>Click through the three methods on the same caller, who pauses mid-number. Too short a timeout and the agent interrupts: Pipecat's authors call interruptions the most common complaint about home-built voice agents. Too long and every reply starts with dead air: LiveKit says an 800 ms timeout "adds nearly a full second to every single response". Model-based detectors read the words and the intonation, and hold turns that end in a number or an email address.</p><p>A further trick: start the language model on an early, lower-confidence end-of-turn signal and discard the reply if the caller keeps talking. Deepgram says this saves 150–250 ms at the cost of 50–70% more model calls. LiveKit's turn detector is the most installed of these (1.4 million installs a month of its plug-in), but LiveKit publishes only the model's run time, 50–160 ms per turn for the text model, not the delay from the caller stopping. The 560–600 ms figure is read off Deepgram's chart on the next slide, where LiveKit is slower than Smart Turn (250–400 ms) but right more often (80–90% against 60–70%): a competitor's test, so treat it with care. Sources in research pack D, sections 2.3–2.4 and 3.3.</p></aside>
 </section>
 
 <section class="slide" data-section="[02] Live transcription">
