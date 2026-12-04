@@ -450,12 +450,12 @@ safe('diarisation demo', function () {
 /* ---------- voice agent latency budget: published budgets on one scale ---------- */
 safe('latency budget', function () {
   const s = document.getElementById('budget'); if (!s) return;
-  const K = { in: ['Audio in', '#8b8f99', 'Microphone, encoding, network and jitter buffer'], turn: ['End of turn and final transcript', '#7b4fd6', 'Deciding the caller has finished, then the final text'],
-    hop: ['Hops between services', '#cfd2d9', 'Orchestration, session data, service-to-service calls'], llm: ['LLM first token', '#d64f97', 'Time for the language model to start its reply'],
-    tts: ['TTS first audio', '#d9a90f', 'Time for text to speech to produce the first sound'], s2s: ['Speech-to-speech model', '#12909a', 'One model listens and speaks: time to first audio'], out: ['Audio out', '#5b5f6a', 'Network, jitter buffer, decoding and speaker'] };
+  const K = { in: ['Audio in', '#8b8f99', 'Microphone, encoding, network and smoothing buffer'], turn: ['End of turn and final transcript', '#7b4fd6', 'Deciding the caller has finished, then the final text'],
+    hop: ['Hops between services', '#cfd2d9', 'Orchestration, session data, service-to-service calls'], llm: ['Language model starts reply', '#d64f97', 'Time for the language model to start its reply'],
+    tts: ['Speech synthesis starts', '#d9a90f', 'Time for text to speech to produce the first sound'], s2s: ['Speech-to-speech model', '#12909a', 'One model listens and speaks: time to first audio'], out: ['Audio out', '#5b5f6a', 'Network, smoothing buffer, decoding and speaker'] };
   const P = [
     ['Cascade, silence timeout', 'Waits for 800 ms of silence before deciding the caller has finished. Simple and common, but slow; slide 26 explains the alternative.', [['in', 114], ['turn', 900], ['llm', 670], ['tts', 120], ['out', 89]], 'Pipecat primer budget with its 800 ms VAD default in place of a turn model (our adaptation).'],
-    ['Cascade, turn model', 'Pipecat\'s "fairly typical" WebRTC agent, where a small model judges when the caller has finished.', [['in', 114], ['turn', 300], ['llm', 670], ['tts', 120], ['out', 89]], 'Voice AI & Voice Agents primer (Daily / Pipecat), 2026. LLM includes 20 ms sentence buffering.'],
+    ['Cascade, turn model', 'Pipecat\'s "fairly typical" agent for browser and app calls (WebRTC), where a small model judges when the caller has finished.', [['in', 114], ['turn', 300], ['llm', 670], ['tts', 120], ['out', 89]], 'Voice AI & Voice Agents primer (Daily / Pipecat), 2026. LLM includes 20 ms sentence buffering.'],
     ['Twilio targets', 'Twilio\'s median targets for launching a cascaded agent, measured mouth to ear.', [['in', 125], ['turn', 350], ['hop', 40], ['llm', 375], ['tts', 100], ['out', 125]], 'Twilio, "Core latency in AI voice agents", Nov 2025. Upper limit 1,400 ms.'],
     ['State of the art today', 'A cascade built from the fastest published components, in one region. The next slide shows what makes each part faster.', [['in', 114], ['turn', 250], ['llm', 370], ['tts', 120], ['out', 89]], 'Our sum of best published figures: Smart Turn and Flux (~250 ms), Twilio LLM target, primer audio legs. Not one measured system.'],
     ['Speech-to-speech', 'One model that hears and speaks, such as GPT-Realtime-1.5, plus the parts its benchmark leaves out.', [['in', 115], ['turn', 250], ['s2s', 810], ['out', 90]], 'Artificial Analysis time to first audio (0.81 s, Nov 2026), plus turn detection and audio legs from the primer (our sum).'],
@@ -674,7 +674,7 @@ safe('decision guide', function () {
       aws: {
         batch: ['Amazon Transcribe' + (a.audio.startsWith('phone') ? ', or Transcribe Call Analytics for summaries and sentiment' : ''), 'Voxtral or Whisper on SageMaker in the client\'s account', '$0.36 an hour (Call Analytics $1.80)'],
         assist: ['Amazon Transcribe streaming, with partial-result stabilisation on', 'Voxtral Realtime on SageMaker, or Deepgram\'s SageMaker package', '$0.60 an hour'],
-        agent: ['Deepgram\'s SageMaker package (Nova-3 or Flux) in the client\'s account', 'Amazon Transcribe streaming (slower: about 1.1 s median to final on Pipecat), or Nova 2.5 Sonic speech-to-speech', 'Deepgram by contract; Transcribe $0.60 an hour'],
+        agent: ['Deepgram\'s SageMaker package (Nova-3 or Flux) in the client\'s account', 'Amazon Transcribe streaming (slower: about 1.1 s median to final on Pipecat), or Nova 2.0 Sonic speech-to-speech', 'Deepgram by contract; Transcribe $0.60 an hour'],
       },
       gcp: {
         batch: ['Gemini 3.5 Transcribe on Vertex AI' + (needDia ? ' (speaker labels for up to 8 speakers)' : ''), 'Chirp 3' + (needDia ? ' (batch speaker labels in 14 locales)' : ''), '$0.31 an hour; Chirp 3 $0.96 ($0.18 for slow dynamic batch)'],

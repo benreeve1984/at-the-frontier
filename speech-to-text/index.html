@@ -459,11 +459,12 @@
         <tr><td>Gemini 3.1 Flash Live, high</td><td>2.99 s</td><td>97%</td></tr>
       </table>
       <p class="src" style="margin-top:6px">Reasoning test: Big Bench Audio. First audio excludes turn detection and the caller's network.</p>
+      <p style="margin-top:10px; font-size:16px"><b>Like for like:</b> add turn detection and the audio legs and the fastest is about 1.27 s, against 943 ms for the best cascade (our sums, slide 24).</p>
     </div>
     <div>
       <span class="label">What a cascade of separate models still does better</span>
       <ul class="plain small">
-        <li><b>The transcript is the record.</b> Regulated firms must keep what was said. A cascade produces it; speech-to-speech models add it as an optional, weaker extra.</li>
+        <li><b>A transcript at every turn.</b> Regulated firms must keep what was said. A cascade writes text at every step; speech-to-speech models add it as an optional, weaker extra.</li>
         <li><b>Control.</b> Text between stages can be checked, redacted and logged before the model sees it or speaks it.</li>
         <li><b>Tools and reasoning.</b> Speech-to-speech models follow instructions and call tools less reliably than text models. OpenAI's GPT-Live hands reasoning to a separate text model.</li>
         <li><b>Choice.</b> Pick the best transcription for Arabic, the cheapest model for the task, and the brand's voice, and change each separately.</li>
@@ -484,8 +485,8 @@
     <div class="vp-lab">Then: menu-driven phone system (IVR), 2000s–2010s</div>
     <div class="vp-row"><div class="vp-c old">One mixed channel from the phone line.</div><div class="vp-c old">A silence timer: wait 0.5–1 s of quiet, or for a key press.</div><div class="vp-c old">Recognises only expected phrases: “Say billing, or press 1.”</div><div class="vp-c old">An intent classifier and a fixed menu tree.</div><div class="vp-c old">Recorded prompts, played to the end.</div><div class="vp-c old">Recording kept; a quality team listens to a sample.</div></div>
     <div class="vp-lab now" data-step="1">Now: language-model voice agent, 2026</div>
-    <div class="vp-row"><div class="vp-c new" data-step="1">Caller and agent on <b>separate channels</b>, so each voice is labelled for free. Diarisation is needed only for speakerphones and mixed recordings.</div><div class="vp-c new" data-step="1">A voice detector fires after about 200 ms of quiet; a <b>small turn model</b> judges from the words and tone whether the caller has finished.</div><div class="vp-c new" data-step="1"><b>Streaming transcription</b> of anything said: draft words at once, final text 250–400 ms after speech ends.</div><div class="vp-c new" data-step="1">A <b>language model with tools</b> (account look-up, booking). It can start on an early end-of-turn signal and discard the work if the caller carries on.</div><div class="vp-c new" data-step="1"><b>Speech synthesis</b> streamed sentence by sentence. It stops at once if the caller interrupts.</div><div class="vp-c new" data-step="1">Recording <b>re-transcribed in batch</b> for the record, then redacted, summarised and scored, on every call.</div></div>
-    <div class="vp-row"><div class="vp-r" data-step="1">Slides 30–34</div><div class="vp-r" data-step="1">Slides 26–27</div><div class="vp-r" data-step="1">Slides 12, 17, 28</div><div class="vp-r" data-step="1">Slides 24–25</div><div class="vp-r" data-step="1">Slide 24</div><div class="vp-r" data-step="1">Slides 13, 29</div></div>
+    <div class="vp-row"><div class="vp-c new" data-step="1">Caller and agent on <b>separate channels</b>, so each voice is labelled for free. Diarisation is needed only for speakerphones and mixed recordings.</div><div class="vp-c new" data-step="1">A voice detector fires after about 200 ms of quiet; a <b>small turn model</b> judges from the words and tone whether the caller has finished.</div><div class="vp-c new" data-step="1"><b>Streaming transcription</b> of anything said: draft words at once, final text 250–400 ms after the caller stops.</div><div class="vp-c new" data-step="1">A <b>language model with tools</b> (account look-up, booking). It can start on an early end-of-turn signal and discard the work if the caller carries on.</div><div class="vp-c new" data-step="1"><b>Speech synthesis</b> streamed sentence by sentence. It stops at once if the caller interrupts.</div><div class="vp-c new" data-step="1">Recording <b>re-transcribed in batch</b> for the record, then redacted, summarised and scored, on every call.</div></div>
+    <div class="vp-row"><div class="vp-r" data-step="1">Slides 30–35</div><div class="vp-r" data-step="1">Slides 26–27</div><div class="vp-r" data-step="1">Slides 12, 17, 28</div><div class="vp-r" data-step="1">Slides 24–25</div><div class="vp-r" data-step="1">Slide 24</div><div class="vp-r" data-step="1">Slides 13, 29</div></div>
   </div>
   <div class="vp-low">
     <div class="callout" data-step="2"><b>Some stages now share a model.</b> Deepgram Flux transcribes and spots the end of a turn; AssemblyAI and Mistral return words with speaker labels. A framework (Pipecat, LiveKit) or a platform (Vapi, Retell) runs the chain. Speech-to-speech (slide 18) replaces stages 2 to 5 with one model.</div>
@@ -572,7 +573,7 @@
     <div><span class="label">From the caller stopping to hearing the reply</span><div class="bg-tot" id="bg-total">–</div><p style="font-size:16.5px; color:var(--ink-3)" id="bg-why"></p></div>
     <div class="bg-list" id="bg-list"></div>
   </div>
-  <aside class="notes"><p>Click through the budgets. The transcription model itself is now fast: the best reach a final transcript 220–310 ms after speech ends. The biggest single lever is deciding that the caller has finished. Swapping an 800 ms silence timeout for a turn-detection model saves about half a second, more than the whole transcription step.</p><p>Speech-to-speech is not clearly faster. Its benchmark figure (first audio after 0.6–1.3 s) leaves out turn detection and the caller's network. A phone call adds a few hundred milliseconds of carrier buffering that cannot be tuned away.</p><p>Sources: Twilio (November 2025); Voice AI and Voice Agents primer (Daily and Pipecat, 2026); Artificial Analysis speech-to-speech leaderboard. The first and last two budgets are our sums of published parts. Research pack D, section 2.5.</p></aside>
+  <aside class="notes"><p>Click through the budgets. The transcription model itself is now fast: the best reach a final transcript 220–310 ms after speech ends. The biggest single lever is deciding that the caller has finished. Swapping an 800 ms silence timeout for a turn-detection model saves about 600 ms, more than the whole transcription step.</p><p>Speech-to-speech is not clearly faster. Its benchmark figure (first audio after 0.8–1.2 s for most models, up to 3 s with heavy reasoning) leaves out turn detection and the caller's network. A phone call adds a few hundred milliseconds of carrier buffering that cannot be tuned away.</p><p>Sources: Twilio (November 2025); Voice AI and Voice Agents primer (Daily and Pipecat, 2026); Artificial Analysis speech-to-speech leaderboard. The first and last two budgets are our sums of published parts. Research pack D, section 2.5.</p></aside>
 </section>
 
 <section class="slide" id="waterfall" data-section="[02] Live transcription">
@@ -604,11 +605,11 @@
     <div class="callout tn-note" id="tn-note" style="font-size:16.5px"></div>
     <table class="t">
       <tr><th>Detector</th><th>Published latency</th></tr>
-      <tr><td>Deepgram Flux (in the model)</td><td>About 260 ms median; 1.5 s at the 95th percentile</td></tr>
+      <tr><td>Deepgram Flux (in the model)</td><td>About 260 ms median; 1.5 s for the slowest 1 in 20</td></tr>
       <tr><td>Pipecat Smart Turn v3 (open, CPU)</td><td>About 250 ms from a pause; 13 ms to run</td></tr>
       <tr><td>AssemblyAI Universal-3.5 Pro Realtime</td><td>568 ms median to a complete turn</td></tr>
       <tr><td>LiveKit turn detector (most installed)</td><td>About 560–600 ms median on Deepgram's test; LiveKit publishes only model run time</td></tr>
-      <tr><td>OpenAI semantic VAD</td><td>Not published</td></tr>
+      <tr><td>OpenAI semantic VAD (its turn detector)</td><td>Not published</td></tr>
     </table>
   </div>
   <aside class="notes"><p>Click through the three methods on the same caller, who pauses mid-number. Too short a timeout and the agent interrupts: Pipecat's authors call interruptions the most common complaint about home-built voice agents. Too long and every reply starts with dead air: LiveKit says an 800 ms timeout "adds nearly a full second to every single response". Model-based detectors read the words and the intonation, and hold turns that end in a number or an email address.</p><p>A further trick: start the language model on an early, lower-confidence end-of-turn signal and discard the reply if the caller keeps talking. Deepgram says this saves 150–250 ms at the cost of 50–70% more model calls. LiveKit's turn detector is the most installed of these (1.4 million installs a month of its plug-in), but LiveKit publishes only the model's run time, 50–160 ms per turn for the text model, not the delay from the caller stopping. The 560–600 ms figure is read off Deepgram's chart on the next slide, where LiveKit is slower than Smart Turn (250–400 ms) but right more often (80–90% against 60–70%): a competitor's test, so treat it with care. Sources in research pack D, sections 2.3–2.4 and 3.3.</p></aside>
@@ -666,7 +667,7 @@
         <tr><td>AssemblyAI</td><td>Universal-3.5 Pro Realtime 4.0%</td><td>Universal-3.5 Pro 3.0%</td><td>34%</td></tr>
         <tr><td>ElevenLabs</td><td>Scribe v2 Realtime 3.0%</td><td>Scribe v2 2.2%</td><td>36%</td></tr>
       </table>
-      <p class="src" style="margin-top:6px">Relative difference, our calculation from the board's batch and streaming tables.</p>
+      <p class="src" style="margin-top:6px">Relative difference, our calculation from the board's unrounded scores.</p>
       <span class="label" style="display:block; margin-top:16px">Price per audio hour</span>
       <table class="t" style="margin-top:8px">
         <tr><th>Vendor</th><th>Live</th><th>Batch</th><th>Ratio</th></tr>
@@ -769,6 +770,24 @@
     </div>
   </div>
   <aside class="notes"><p>Streaming costs less accuracy than expected for a model built for it: Sortformer at a 1-second delay is about one point worse than at 30 seconds. The gap between vendors is larger: in pyannoteAI's own test on mixed real-world audio, pyannote scored 19.8% DER, Speechmatics 31.3%, Deepgram 39.1% and AssemblyAI 39.2%, mostly from missed speech. Treat vendor-run results with care. Indic DiarBench, July 2026. Research pack E, section 5.</p></aside>
+</section>
+
+<section class="slide" data-section="[03] Speakers and languages">
+  <span class="kicker">03 · Speakers · Independent results</span>
+  <h2>Independent diarisation results</h2>
+  <div class="cols c64" style="margin-top:12px; gap:36px">
+    <figure><img class="shot" src="../assets/speech-to-text/vendor/c-voicearena-diarization-bench-der.png" alt="VoiceArena Diarization Bench: DER from 14.7% for NVIDIA Nemotron 3 Diarization to 67.1% for Deepgram Nova-3" style="width:100%"><figcaption>Diarisation error, English, every boundary and overlap scored. Image: VoiceArena Diarization Bench v1, read 3 Nov 2026.</figcaption></figure>
+    <div>
+      <ul class="plain small">
+        <li><b>Dedicated diarisation models lead:</b> NVIDIA's open Nemotron 3 Diarization at 14.7%, then DiariZen and pyannoteAI.</li>
+        <li><b>The speaker labels built into transcription APIs</b> score 40–67% on the same audio.</li>
+        <li><b>Scoring rules matter:</b> if the quarter-second either side of each speaker change is ignored, Nemotron scores 4.3%; AssemblyAI reports 12.2% for itself without scoring overlap.</li>
+        <li><b>No diarisation board publishes cost.</b></li>
+      </ul>
+      <div class="callout" style="margin-top:14px; font-size:16px">Where speaker labels matter and channels are not separate, test a dedicated diarisation model alongside the transcription service's own labels.</div>
+    </div>
+  </div>
+  <aside class="notes"><p>VoiceArena covers 139 sessions, 22 hours, two to eight speakers, with far-field and internet-call audio. Speaker counting varies too: Meta Muse got the number of speakers exactly right 90.6% of the time, Deepgram 35.3%. Deepgram's Diarization v2 (May 2026) is opt-in, and default-settings tests probably measured v1. Research pack C, section 5.</p></aside>
 </section>
 
 <section class="slide" data-section="[03] Speakers and languages">
@@ -896,7 +915,7 @@
   <table class="t fail wk">
     <tr><th>Weakness</th><th>Where the frontier stands</th><th>Direction</th><th>For client work</th></tr>
     <tr><td>Invented text</td><td>About 1% of Whisper transcripts in 2023 contained invented phrases. Vendors claim better silence handling, but none publishes a rate.</td><td><span class="trend un">Not measured</span></td><td>Cut silence first, keep the audio, and test on hold music and long pauses.</td></tr>
-    <tr><td>Live accuracy</td><td>The best live models reach 2.5–3% error on Artificial Analysis, under 0.4 s to the final text, against 2–2.5% in batch.</td><td><span class="trend ok">Improving fast</span></td><td>Stream for the live use; re-transcribe in batch for the record.</td></tr>
+    <tr><td>Live accuracy</td><td>The best live models reach 2.5–3% error on Artificial Analysis, under 0.4 s from the caller stopping to the final text, against 2–2.5% in batch.</td><td><span class="trend ok">Improving fast</span></td><td>Stream for the live use; re-transcribe in batch for the record.</td></tr>
     <tr><td>Turn-taking</td><td>Model-based detectors decide in about 250 ms; silence timeouts need 800 ms or more to avoid interrupting.</td><td><span class="trend ok">Improving fast</span></td><td>Test interruptions and dead air on real calls, at the slowest 5%.</td></tr>
     <tr><td>Many speakers</td><td>About 7% DER on two-person calls; 40–55% in meetings and noisy rooms. Several services have no live speaker labels.</td><td><span class="trend mid">Slow</span></td><td>Record one channel per person wherever possible.</td></tr>
     <tr><td>Languages beyond the top 20</td><td>2–5% on read speech for most major languages; Arabic, Swahili and Cantonese 6–9%; the long tail far worse.</td><td><span class="trend ok">Improving</span></td><td>Test each language separately; consider a regional specialist.</td></tr>
@@ -969,7 +988,7 @@
       <ul class="plain small"><li><b>Chirp 3:</b> $0.96 an hour (down to $0.24 at volume; $0.18 for slow "dynamic batch"), 109 locales, EU region available. Speaker labels in batch only.</li><li><b>Gemini 3.5 Transcribe</b> on Vertex: $0.31 batch, $0.54 live, 85+ languages, custom vocabulary. No speaker labels in the live version; live sessions last up to 10 minutes.</li></ul></div>
   </div>
   <div class="callout" style="margin-top:22px">None of the specialists (Deepgram, AssemblyAI, Speechmatics, ElevenLabs, Soniox) is hosted first-party in any of the three clouds. To use one inside a client's account, buy its self-hosted version, or approve its EU endpoint where the client allows.</div>
-  <aside class="notes"><p>Unlike web search last week, every cloud now has a modern transcription model inside its boundary. The constraint is features rather than availability: live speaker labels and the less common languages are where the in-cloud options are weakest. Research pack B, section 2.</p></aside>
+  <aside class="notes"><p>Unlike web search in session 2, every cloud now has a modern transcription model inside its boundary. The constraint is features rather than availability: live speaker labels and the less common languages are where the in-cloud options are weakest. Research pack B, section 2.</p></aside>
 </section>
 
 <section class="slide" data-section="[04] Players">
@@ -992,7 +1011,7 @@
       <h3 style="margin-bottom:12px">Recent and scheduled changes</h3>
       <ul class="plain small">
         <li><b>OpenAI</b> shuts down whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize and its translation endpoint on 26 February 2027. The new models lack speaker labels and word timestamps.</li>
-        <li><b>Google</b> shuts down Gemini 2.5 Flash native audio on 17 November 2026.</li>
+        <li><b>Google</b> shut down Gemini 2.5 Flash native audio on 17 November 2026.</li>
         <li><b>Mistral</b> retires Voxtral Transcribe 2 on 30 April 2027.</li>
         <li><b>Azure</b> promotional prices for Fast Transcription and MAI-Transcribe-2 end on 31 December 2026.</li>
         <li><b>Deepgram</b> agreed on 29 October 2026 to acquire Daily, maker of Pipecat, whose benchmark we use in this session.</li>
@@ -1024,7 +1043,7 @@
   <div class="scroller" style="height:620px; margin-top:10px">
   <table class="t bench">
     <tr><th>Benchmark</th><th>Run by</th><th>Independent?</th><th>What it tests</th><th>Size</th><th>Status, Nov 2026</th><th>Cost or speed?</th></tr>
-    <tr><td>Artificial Analysis, batch</td><td>Artificial Analysis</td><td><span class="pill yes">Yes</span></td><td>Held-out voice-agent audio (50%), parliament speeches, earnings calls</td><td>About 8 hours, 63 endpoints</td><td>Top 7 within 1.7–2.5%</td><td>Price and speed</td></tr>
+    <tr><td>Artificial Analysis, batch</td><td>Artificial Analysis</td><td><span class="pill yes">Yes</span></td><td>Held-out voice-agent audio (50%), parliament speeches, earnings calls</td><td>About 8 hours, 62 scored endpoints</td><td>Top 7 within 1.7–2.5%</td><td>Price and speed</td></tr>
     <tr><td>Artificial Analysis, streaming</td><td>Artificial Analysis</td><td><span class="pill yes">Yes</span></td><td>Same audio, streamed in 20 ms chunks</td><td>47 configurations</td><td>2.5–10% spread</td><td>Price and time to final</td></tr>
     <tr><td>Open ASR Leaderboard</td><td>Hugging Face, with NVIDIA and others</td><td><span class="pill yes">Yes</span></td><td>9 English sets, including private conversational audio; 7 other languages; long recordings</td><td>63 English systems</td><td>Leader 4.9%; LibriSpeech dropped as saturated</td><td>Throughput, open models</td></tr>
     <tr><td>Pipecat STT benchmark</td><td>Daily (joining Deepgram)</td><td><span class="pill mid">Semi</span></td><td>Short voice-agent turns, model-judged errors</td><td>1,000 turns, 24 services</td><td>Top dozen within the margin of error</td><td>Median and tail latency</td></tr>
@@ -1079,7 +1098,7 @@
 
 <section class="slide" data-section="[05] Measurement">
   <span class="kicker">05 · Strengths and limits</span>
-  <h2>Strengths and limitations of benchmarks</h2>
+  <h2>Vendor charts and the limits of benchmarks</h2>
   <div class="cols c2" style="margin-top:22px; gap:44px">
     <div>
       <table class="t">
@@ -1169,29 +1188,11 @@
 </section>
 
 <section class="slide" data-section="[05] The frontier">
-  <span class="kicker">05 · Speakers</span>
-  <h2>Independent diarisation results</h2>
-  <div class="cols c64" style="margin-top:12px; gap:36px">
-    <figure><img class="shot" src="../assets/speech-to-text/vendor/c-voicearena-diarization-bench-der.png" alt="VoiceArena Diarization Bench: DER from 14.7% for NVIDIA Nemotron 3 Diarization to 67.1% for Deepgram Nova-3" style="width:100%"><figcaption>Diarisation error, English, no collar, overlap scored. Image: VoiceArena Diarization Bench v1, read 3 Nov 2026.</figcaption></figure>
-    <div>
-      <ul class="plain small">
-        <li><b>Dedicated diarisation models lead:</b> NVIDIA's open Nemotron 3 Diarization at 14.7%, then DiariZen and pyannoteAI.</li>
-        <li><b>The speaker labels built into transcription APIs</b> score 40–67% on the same audio.</li>
-        <li><b>Scoring rules matter:</b> with a quarter-second collar, Nemotron scores 4.3%; AssemblyAI reports 12.2% for itself without scoring overlap.</li>
-        <li><b>No diarisation board publishes cost.</b></li>
-      </ul>
-      <div class="callout" style="margin-top:14px; font-size:16px">Where speaker labels matter and channels are not separate, test a dedicated diarisation model alongside the transcription service's own labels.</div>
-    </div>
-  </div>
-  <aside class="notes"><p>VoiceArena covers 139 sessions, 22 hours, two to eight speakers, with far-field and internet-call audio. Speaker counting varies too: Meta Muse got the number of speakers exactly right 90.6% of the time, Deepgram 35.3%. Deepgram's Diarization v2 (May 2026) is opt-in, and default-settings tests probably measured v1. Research pack C, section 5.</p></aside>
-</section>
-
-<section class="slide" data-section="[05] The frontier">
   <span class="kicker">05 · Where the frontier is</span>
   <h2>Conclusions</h2>
   <div class="takeaways">
     <div class="rise" style="--i:0"><span class="n">1</span><div><b>Recorded English audio is cheap and accurate.</b> The frontier reaches about 2% error for about 10 cents an hour, and paying more buys nothing on the independent board. Whisper, the usual default, is now in the bottom half.</div></div>
-    <div class="rise" style="--i:1"><span class="n">2</span><div><b>Live transcription has nearly caught up.</b> The best live models are within about half a point of batch, with a final transcript in under 150 ms. The cloud providers' own live services are among the slowest.</div></div>
+    <div class="rise" style="--i:1"><span class="n">2</span><div><b>Live transcription has nearly caught up.</b> The best live models are within about half a point of batch, with a final transcript under 150 ms after a voice detector notices the caller has stopped. The clouds' older speech services (Amazon Transcribe, Azure Speech, Chirp) are among the slowest.</div></div>
     <div class="rise" style="--i:2"><span class="n">3</span><div><b>For voice agents, turn detection matters more than the model.</b> Deciding when the caller has finished costs more time than transcribing what they said.</div></div>
     <div class="rise" style="--i:3"><span class="n">4</span><div><b>Speakers and languages are where services really differ.</b> Live speaker labels are missing from several leading services, and error rates on Arabic, Swahili or mixed-language speech vary by two to four times between products.</div></div>
     <div class="rise" style="--i:4"><span class="n">5</span><div><b>Benchmarks use cleaner audio than clients have.</b> Conversational speech scores about four times worse than read speech, and no independent board tests contact-centre calls with prices. The client's own recordings decide.</div></div>
